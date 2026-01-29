@@ -1,4 +1,4 @@
-# NVEnc Wrapper – User Manual
+# NVEncC Wrapper – User Manual
 
 ## 1. Purpose of the Wrapper
 
