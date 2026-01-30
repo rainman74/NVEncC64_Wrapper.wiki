@@ -36,3 +36,7 @@ Each language section contains a complete and self-contained user manual, includ
 Please select the documentation language appropriate for you.
 
 ---
+
+## ➡️ Updates
+
+- Unified handling of already-encoded source files: all matching-target-codec inputs are now moved to _Converted instead of codec-specific folders. No functional changes to encoding logic.
