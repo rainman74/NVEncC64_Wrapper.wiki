@@ -2,26 +2,26 @@
 
 ## 1. Purpose of the Wrapper
 
-This wrapper is designed for automated video transcoding with NVEncC on Windows.
+This wrapper is used for automated video transcoding with NVEncC on Windows.
 It provides a structured command-line interface that allows complex NVEnc parameters to be applied consistently and transparently.
 
-The wrapper deliberately separates the responsibilities of crop, resolution, scaling, filters, and modes in order to achieve a controlled and predictable processing result.
+The wrapper deliberately separates responsibilities for crop, resolution, scaling, filters, and modes in order to achieve controlled and predictable processing results.
 
 ---
 
 ## 2. Basic Operation
 
 The wrapper processes all supported video files in the current working directory.
-Files that have already been processed or are already encoded in the target codec are automatically detected and are not encoded again.
+Files that have already been processed or are already in the target codec are automatically detected and not encoded again.
 
 Processing follows a fixed sequence:
 
-1. Validation of command-line parameters  
-2. Determination of encoder, audio, and quality settings  
-3. Determination of crop and resolution parameters  
-4. Analysis of filters and modes  
-5. Decision whether scaling is required  
-6. Passing the final parameters to NVEncC  
+1. Validation of command-line parameters
+2. Determination of encoder, audio, and quality parameters
+3. Determination of crop and resolution parameters
+4. Analysis of filters and modes
+5. Decision whether scaling is required
+6. Passing final parameters to NVEncC
 
 Crop, resize, filter, and mode are logically separated and only interact where technically required.
 
@@ -29,14 +29,14 @@ Crop, resize, filter, and mode are logically separated and only interact where t
 
 ## 3. Invocation and Syntax
 
-The wrapper is executed directly in the directory containing the video files to be processed.
+The wrapper is executed directly inside the directory containing the video files to be processed.
 
 **Syntax:**
 
 encoder audio quality crop filter mode decoder
 
-All parameters are positional.
-Parameters that are not specified are replaced by internal default values.
+All parameters are position-dependent.
+Missing parameters are replaced by internal defaults.
 
 **Example:**
 
@@ -48,11 +48,11 @@ hevc ac3 auto auto
 
 ### 4.1 Encoder (Position 1)
 
-The encoder parameter defines the target codec and the associated profile.
+The encoder parameter defines the target codec and profile.
 Profile, bit depth, and encoder-specific options are set internally.
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | def | Default encoder (HEVC, Main profile) |
 | hevc | HEVC encoding |
 | he10 | HEVC encoding with 10-bit color depth |
@@ -63,13 +63,13 @@ Profile, bit depth, and encoder-specific options are set internally.
 
 ### 4.2 Audio (Position 2)
 
-The audio parameter controls how all audio streams are handled.
+The audio parameter controls handling of all audio streams.
 
-Re-encoding is performed **only** if the respective source audio stream is not already in the target format.
+Re-encoding only occurs if the source audio stream is not already in the target format.
 This applies equally to AC3, AAC, and E-AC3.
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | copy | Copy all audio streams unchanged |
 | copy1 | Copy audio stream 1 only |
 | copy2 | Copy audio stream 2 only |
@@ -83,12 +83,12 @@ This applies equally to AC3, AAC, and E-AC3.
 
 ### 4.3 Quality (Position 3)
 
-The quality parameter controls the QVBR value of the video encoder.
+The quality parameter controls the encoder QVBR value.
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | def | Default quality |
-| auto | Automatic quality selection based on the filename |
+| auto | Automatic quality selection based on filename |
 | hq | High quality |
 | uhq | Very high quality |
 | lq | Low quality |
@@ -100,22 +100,22 @@ The quality parameter controls the QVBR value of the video encoder.
 
 #### 4.4.1 Automatic Crop
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | auto | Automatic crop detection without scaling |
 
-In automatic mode, the wrapper analyzes the video using ffmpeg cropdetect.
+In automatic mode the wrapper analyzes the video using ffmpeg cropdetect.
 Black bars and tolerable border areas are detected.
 
-The automatic crop mode determines only the required crop values and the resulting native target resolution.
-No scaling is triggered by this mode.
+Automatic crop determines only the required crop values and the resulting native output resolution.
+It does not trigger scaling.
 
 ---
 
-#### 4.4.2 Fixed Crop Presets (without Scaling)
+#### 4.4.2 Fixed Crop Presets (without scaling)
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | 696 | Vertical crop to 696 pixels |
 | 768 | Vertical crop to 768 pixels |
 | 800 | Vertical crop to 800 pixels |
@@ -132,18 +132,18 @@ No scaling is triggered by this mode.
 
 ---
 
-#### 4.4.3 Output Resolution Presets (with Scaling)
+#### 4.4.3 Output Resolution Presets (with scaling)
 
-| Value | Description |
-|------|-------------|
-| 720 | Scale to 1280 pixels width |
-| 720p | Scale to 720 pixels height |
+| Value | Meaning |
+|------|---------|
+| 720 | Scale to 1280 width |
+| 720p | Scale to 720 height |
 | 720f | Scale to 1280×720 |
-| 1080 | Scale to 1920 pixels width |
-| 1080p | Scale to 1080 pixels height |
+| 1080 | Scale to 1920 width |
+| 1080p | Scale to 1080 height |
 | 1080f | Scale to 1920×1080 |
-| 2160 | Scale to 3840 pixels width |
-| 2160p | Scale to 2160 pixels height |
+| 2160 | Scale to 3840 width |
+| 2160p | Scale to 2160 height |
 | 2160f | Scale to 3840×2160 |
 | 1036p | Scale to 1920×1036 |
 
@@ -151,41 +151,41 @@ No scaling is triggered by this mode.
 
 ### 4.5 Filter (Position 5)
 
-Filters are applied after crop and, if required, scaling.
+Filters are applied after crop and optional scaling.
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | copy | No filter |
 | smooth | Smoothing |
-| smooth31 | Stronger smoothing |
+| smooth31 | Strong smoothing |
 | smooth63 | Very strong smoothing |
-| nlmeans | NLMeans noise reduction |
-| gauss | Gaussian blur |
-| gauss5 | Stronger Gaussian blur |
-| sharp | Sharpening |
-| ss | Smoothing and sharpening |
-| denoise | AI-based noise reduction |
-| denoisehq | Stronger AI noise reduction |
-| artifact | AI-based artifact reduction |
-| artifacthq | Stronger AI artifact reduction |
-| superres | AI-based upscaling |
+| nlmeans | NLMeans denoise |
+| gauss | Gaussian filter |
+| gauss5 | Strong Gaussian filter |
+| sharp | Sharpen |
+| ss | Smooth + sharpen |
+| denoise | AI denoise |
+| denoisehq | Strong AI denoise |
+| artifact | AI artifact reduction |
+| artifacthq | Strong AI artifact reduction |
+| superres | AI upscaling |
 | superreshq | High-quality AI upscaling |
 | vsr | Video Super Resolution |
-| vsrdenoise | VSR with noise reduction |
-| vsrartifact | VSR with artifact reduction |
+| vsrdenoise | VSR + denoise |
+| vsrartifact | VSR + artifact reduction |
 
-Filters that perform scaling internally fully take over the resize task.
+Filters with internal scaling fully replace resize handling.
 
 ---
 
 ### 4.6 Mode (Position 6)
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | copy | No modification |
-| deint | Automatic deinterlacing |
-| yadif | YADIF deinterlacing |
-| yadifbob | YADIF bob deinterlacing |
+| deint | Automatic deinterlace |
+| yadif | YADIF deinterlace |
+| yadifbob | YADIF bob deinterlace |
 | double | Frame rate doubling |
 | 23fps | Convert to 23.976 fps |
 | 25fps | Convert to 25 fps |
@@ -201,8 +201,8 @@ Filters that perform scaling internally fully take over the resize task.
 
 ### 4.7 Decoder (Position 7)
 
-| Value | Description |
-|------|-------------|
+| Value | Meaning |
+|------|---------|
 | def | Default hardware decoding |
 | hw | Force hardware decoding |
 | sw | Force software decoding |
@@ -212,49 +212,47 @@ Filters that perform scaling internally fully take over the resize task.
 
 ## 5. Resize Logic
 
-The decision whether scaling is performed is based exclusively on the selected parameters.
+Scaling decisions are made strictly based on parameters.
 
-Scaling is applied only when it is technically required.
+Scaling is only performed when technically required.
 
 | Situation | Behavior |
 |----------|----------|
 | Automatic crop | No resize |
 | Fixed crop without target resolution | No resize |
 | Explicit target resolution | Resize required |
-| Filter with internal scaling | No additional resize |
-| Mode with internal scaling | No additional resize |
-| Resize required, no filter scales | High-quality scaler is set |
+| Filter with scaling | No additional resize |
+| Mode with scaling | No additional resize |
+| Resize required without filter scaling | High-quality scaler applied |
 
 ---
 
 ## 6. Debug Mode
 
-Debug mode is used to make internal decisions transparent.
+Debug mode exposes internal decisions.
 
-| Value | Description |
-|------|-------------|
-| DEBUG_AUTOCROP=1 | Debug output enabled |
-| DEBUG_AUTOCROP=0 | Debug output disabled |
+| Value | Meaning |
+|------|---------|
+| DEBUG_AUTOCROP=1 | Debug enabled |
+| DEBUG_AUTOCROP=0 | Debug disabled |
 
-In debug mode, crop values, target resolutions, resize decisions, and the final NVEnc parameters are printed.
+Debug prints crop values, resolution decisions, resize logic and final NVEnc parameters.
 
 ---
 
 ## 7. File Handling and Special Cases
 
-### 7.1 Files Already Encoded
+### 7.1 Already Encoded Files
 
-| Target codec | Target directory |
-|-------------|------------------|
-| HEVC | _HEVC |
-| AVC | _H264 |
-| AV1 | _AV1 |
+Files already in the target codec are not re-encoded.
+
+All skipped files are moved into `_Converted` instead of codec-specific folders.
 
 ---
 
-### 7.2 Ambiguous AUTO-CROP Results
+### 7.2 Invalid AUTO-CROP Results
 
-Files for which geometry cannot be determined unambiguously are moved to the `_Check` directory.
+Files with ambiguous geometry are moved into `_Check`.
 
 ---
 
@@ -264,16 +262,35 @@ If an output file already exists, processing is skipped.
 
 ---
 
+### 7.4 Optional Metadata Normalization
+
+The wrapper can optionally normalize container metadata after encoding.
+
+This is controlled internally by:
+
+EDIT_TAGS=1
+
+Normalization includes:
+
+- Removing global title
+- Cleaning generic track names
+- Normalizing language tags
+- Fixing default and forced flags
+
+Metadata failures isolate the file in `_Check`.
+
+---
+
 ## 8. Typical Use Cases
 
-**Archive material**  
+**Archive material**
 Automatic crop, no scaling, optional filters.
 
-**Cinema material**  
-Automatic crop to remove letterbox bars, native resolution preserved.
+**Cinema material**
+Automatic crop removes letterbox while preserving native resolution.
 
-**Upscaling**  
-Explicit target resolution combined with AI-based filters.
+**Upscaling**
+Explicit target resolution combined with AI filters.
 
 ---
 
@@ -281,8 +298,8 @@ Explicit target resolution combined with AI-based filters.
 
 | Area | Principle |
 |------|----------|
-| Crop | Explicit or automatic |
-| Resize | Only when required |
-| Filter | Separate from geometry |
-| Audio | Re-encode only when required |
-| Debug | Informational only |
+| Crop | explicit or automatic |
+| Resize | only when required |
+| Filter | independent from geometry |
+| Audio | reencode only when needed |
+| Debug | informational only |
