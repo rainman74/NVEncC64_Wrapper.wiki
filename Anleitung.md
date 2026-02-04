@@ -244,11 +244,10 @@ Im Debug-Modus werden Crop-Werte, Zielauflösungen, Resize-Entscheidungen und fi
 
 ### 7.1 Bereits kodierte Dateien
 
-| Zielcodec | Zielverzeichnis |
-|----------|----------------|
-| HEVC | _HEVC |
-| AVC | _H264 |
-| AV1 | _AV1 |
+Bereits im Zielcodec vorliegende Dateien werden nicht erneut kodiert.
+
+Statt codec-spezifischer Ordner werden alle übersprungenen Dateien
+einheitlich in das Verzeichnis `_Converted` verschoben.
 
 ---
 
@@ -263,6 +262,30 @@ Dateien mit nicht eindeutig bestimmbarer Geometrie werden in das Verzeichnis `_C
 Existiert bereits eine Ausgabedatei, wird die Verarbeitung übersprungen.
 
 ---
+
+
+
+---
+
+### 7.4 Optionale Metadaten-Normalisierung
+
+Der Wrapper kann optional Container-Metadaten nach dem Encode normalisieren.
+
+Diese Funktion wird intern über die Variable:
+
+EDIT_TAGS=1
+
+aktiviert.
+
+Die Normalisierung umfasst unter anderem:
+
+- Entfernen globaler Titel
+- Bereinigung generischer Tracknamen
+- Normalisierung von Sprach-Tags
+- Korrektur von Default- und Forced-Flags
+
+Fehler bei der Metadatenverarbeitung führen zur Isolation der Datei im Verzeichnis `_Check`.
+
 
 ## 8. Typische Anwendungsfälle
 
