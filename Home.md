@@ -2,41 +2,65 @@
 
 Welcome to the documentation wiki for the **NVEncC Wrapper**.
 
-This wiki provides detailed instructions and reference material for using the wrapper in different languages.
+This wiki provides structured documentation for deterministic batch video transcoding using NVEncC.
+
+The wrapper is designed for reproducible, fail-fast automation without silent side effects.
 
 ---
 
 ## 📘 Documentation / Dokumentation
 
-### 🇩🇪 Deutsch
+### 🇩🇪 German
 
-- **Anleitung (Deutsch)**  
+- **Wiki (German)**  
   https://github.com/rainman74/NVEncC64_Wrapper/wiki/Anleitung
 
 ---
 
 ### 🇬🇧 English
 
-- **Instructions (English)**  
+- **Wiki (English)**  
   https://github.com/rainman74/NVEncC64_Wrapper/wiki/Instructions-(English)
 
 ---
 
-## 📂 Structure
+## 📂 Wiki Structure
 
-Each language section contains a complete and self-contained user manual, including:
+Each language section contains a complete and self-contained manual:
 
-- Purpose and basic operation  
-- Full parameter reference  
-- Crop and resize logic  
-- Filter and mode behavior  
+- Architecture overview  
+- AUTO-CROP system  
+- Resize rules  
+- Audio handling  
+- Metadata normalization  
 - Debug mode  
-- File handling and special cases  
+- File routing behavior  
+- Typical workflows  
+- Design philosophy  
 
-Please select the documentation language appropriate for you.
+All documentation is language-parallel and technically equivalent.
 
 ---
 
-## ➡️ Updates
+## ⚙️ Project Principles
 
-- Unified handling of already-encoded source files: all matching-target-codec inputs are now moved to _Converted instead of codec-specific folders. No functional changes to encoding logic.
+The wrapper follows strict engineering rules:
+
+- deterministic behavior  
+- fail-fast error handling  
+- no hidden heuristics  
+- no silent recovery  
+- no double scaling  
+- batch-safe execution  
+
+Problematic files are isolated instead of guessed or auto-fixed.
+
+---
+
+## 🧭 Navigation Tip
+
+GitHub Wiki pages are easiest to browse using the sidebar.
+
+Select your preferred language and follow the structured sections.
+
+---
