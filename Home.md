@@ -1,6 +1,6 @@
-# NVEncC Wrapper – Wiki Home
+# NVEncC / FFmpeg Wrapper – Wiki Home
 
-Welcome to the documentation wiki for the **NVEncC Wrapper**.
+Welcome to the documentation wiki for the **NVEncC Wrapper** and **FFmpeg Wrapper**.
 
 This wiki provides structured documentation for deterministic batch video transcoding using NVEncC.
 
