@@ -4,7 +4,7 @@ Welcome to the documentation wiki for the **[NVEncC64 Wrapper](https://github.co
 
 This wiki provides structured documentation for deterministic batch video transcoding using NVEncC64 or FFmpeg.
 
-The wrapper is designed for reproducible, fail-fast automation without silent side effects.
+The wrappers are designed for reproducible, fail-fast automation without silent side effects.
 
 ---
 
