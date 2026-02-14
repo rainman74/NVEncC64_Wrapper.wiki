@@ -1,6 +1,6 @@
-# NVEncC / FFmpeg Wrapper – Wiki Home
+# NVEncC64 / FFmpeg Wrapper – Wiki Home
 
-Welcome to the documentation wiki for the **[NVEncC Wrapper](https://github.com/rainman74/NVEncC64_Wrapper)** and **[FFmpeg Wrapper](https://github.com/rainman74/FFmpeg_Wrapper)**.
+Welcome to the documentation wiki for the **[NVEncC64 Wrapper](https://github.com/rainman74/NVEncC64_Wrapper)** and **[FFmpeg Wrapper](https://github.com/rainman74/FFmpeg_Wrapper)**.
 
 This wiki provides structured documentation for deterministic batch video transcoding using NVEncC64 or FFmpeg.
 
